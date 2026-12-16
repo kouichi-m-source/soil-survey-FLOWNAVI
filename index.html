@@ -1,0 +1,895 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+
+<title>土壌汚染対策法フローナビ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: PC全画面は左半分にフロー図、右半分に選択中ステップの情報(分岐の選択・関係法律・関係書類・必要作業)。狭い画面は縦に積む */
+:root{
+  --bg:#f3f6f5; --surface:#ffffff; --ink:#17282a; --muted:#5a6e6e; --line:#cfd9d7;
+  --accent:#17766a; --accent-soft:#dcefeb; --band:#eaf4f1; --red:#c0392b; --red-soft:#fbe9e6; --warn:#a8620f; --warn-soft:#f7ead7;
+  --dim:#c3cccb; --dim-ink:#98a5a4; --dim-bg:#eaefee; --on-accent:#ffffff;
+  --font:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1a1b; --surface:#162526; --ink:#e3efed; --muted:#93a9a7; --line:#2b4042;
+    --accent:#4fc0ae; --accent-soft:#17403b; --band:#12292a; --red:#ff7b6b; --red-soft:#3d1f1c; --warn:#e0a24f; --warn-soft:#3a2d17;
+    --dim:#2f4243; --dim-ink:#5f7573; --dim-bg:#132021; --on-accent:#06201c; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1a1b; --surface:#162526; --ink:#e3efed; --muted:#93a9a7; --line:#2b4042;
+  --accent:#4fc0ae; --accent-soft:#17403b; --band:#12292a; --red:#ff7b6b; --red-soft:#3d1f1c; --warn:#e0a24f; --warn-soft:#3a2d17;
+  --dim:#2f4243; --dim-ink:#5f7573; --dim-bg:#132021; --on-accent:#06201c; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.7;padding-inline:16px;padding-block:12px}
+button{font-family:inherit;font-size:.85rem;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.app{display:flex;flex-direction:column;gap:10px;min-height:100%}
+.top{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:flex-end;justify-content:space-between}
+h1{font-size:1.35rem;font-weight:900;margin:0;line-height:1.35}
+.lead{margin:2px 0 0;color:var(--muted);font-size:.84rem;max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;position:relative;margin-left:auto}
+.bar .sep{width:1px;height:20px;background:var(--line);margin:0 6px}
+.bar .gl{font-size:.7rem;color:var(--muted);font-weight:700;letter-spacing:.06em}
+.samp{font-size:.66rem;font-weight:700;color:var(--warn);background:var(--warn-soft);border:1px solid var(--warn);border-radius:4px;padding:0 6px;margin-left:10px;vertical-align:middle;line-height:1.7}
+.top{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.top h1{white-space:nowrap;flex:0 0 auto}
+.top .lead{margin:0;flex:1 1 220px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.8rem}
+.grp{display:flex;flex-direction:column;gap:4px;min-width:0}
+.grp>span{font-size:.7rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.chip{background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:4px 14px;line-height:1.4}
+.chip:hover{border-color:var(--accent)}
+.guide{display:flex;gap:6px;align-items:center}
+.guide .chip{border-radius:6px;font-weight:700}
+.guide .chip:disabled{opacity:.4;cursor:default}
+.pos{font-size:.8rem;color:var(--muted);min-width:6em;text-align:center;font-variant-numeric:tabular-nums}
+.note{background:var(--warn-soft);border-left:3px solid var(--warn);padding:6px 12px;font-size:.78rem;border-radius:0 6px 6px 0}
+
+.main{display:flex;flex-direction:column;gap:14px;flex:1;min-height:0}
+.pane-l{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;min-width:0}
+.pane-r{min-width:0}
+@media (min-width:1000px){
+  .app{height:100%}
+  .main{display:grid;grid-template-columns:minmax(0,6fr) 16px minmax(0,4fr);grid-template-rows:auto auto minmax(0,1fr);gap:0}
+  .main>.top,.main>.conds{grid-column:1/-1}
+  .main>.top{margin-bottom:10px}
+  .main>.conds{margin-bottom:12px}
+  .pane-l,.split,.pane-r{grid-row:3}
+  .pane-l,.pane-r{overflow-y:auto;min-height:0}
+  .pane-l{overflow-x:auto}
+}
+.split{display:none}
+@media (min-width:1000px){
+  .split{display:block;cursor:col-resize;position:relative;touch-action:none;outline:none}
+  .split::after{content:"";position:absolute;left:6px;top:0;bottom:0;width:4px;border-radius:2px;background:var(--line);transition:background .15s}
+  .split:hover::after,.split:focus-visible::after,.split.drag::after{background:var(--accent)}
+  .pane-l{grid-column:1}.split{grid-column:2}.pane-r{grid-column:3}
+}
+.mdl{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.mdl[hidden]{display:none}
+.mdl .box{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:20px 22px;max-width:420px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.mdl h3{margin:0 0 6px;font-size:1.05rem}
+.mdl p{margin:0 0 16px;font-size:.88rem;color:var(--muted);line-height:1.7}
+.mdl .act{display:flex;gap:8px;justify-content:flex-end}
+.mdl .danger{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.main.full{position:fixed;inset:0;z-index:200;background:var(--bg);padding:10px;height:100vh;box-sizing:border-box;display:grid!important;grid-template-rows:auto auto minmax(0,1fr);grid-template-columns:minmax(0,6fr) 16px minmax(0,4fr)}
+.main.full .pane-l,.main.full .pane-r{overflow-y:auto;min-height:0}
+.main.full .split{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.72rem;color:var(--muted);margin-bottom:12px}
+.legend i{display:inline-block;width:20px;height:0;border-top:7px solid var(--accent);vertical-align:middle;margin-right:6px}
+.legend i.g{border-color:var(--dim);border-top-width:4px}
+.legend i.d{border-top:2px dashed var(--warn)}
+
+.fit{position:relative}
+.flow{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.4fr) minmax(0,1fr) minmax(0,1.45fr) minmax(0,1fr) minmax(0,.4fr) minmax(0,1fr);column-gap:24px;row-gap:120px;width:1500px;padding-left:16px;padding-right:110px;padding-bottom:40px;transform-origin:0 0}
+svg.lines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:2}
+.cell{position:relative;z-index:1;align-self:start;display:flex;flex-direction:column;gap:7px;min-width:0}
+.node{position:relative;text-align:left;background:var(--surface);border:1.6px solid var(--accent);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0;transition:background .2s,border-color .2s}
+.node .tag{font-size:1.05rem;letter-spacing:.08em;font-weight:700;color:var(--accent)}
+.node .ttl{font-size:1.5rem;font-weight:900;line-height:1.35}
+.node .sub{font-size:1.15rem;color:var(--muted);line-height:1.45}
+.node.sub{border-color:var(--red);box-shadow:0 0 0 2px var(--red-soft)}
+.tabbar{grid-column:1/-1;grid-row:9;align-self:center;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:3;background:var(--band);border:1.5px dashed var(--line,#999);border-radius:12px;padding:12px 20px}
+.tabbar .tc{font-size:1.05rem;color:var(--muted)}
+.tabs{display:flex;gap:6px}
+.tabs button{font:inherit;font-size:1.25rem;font-weight:800;padding:8px 18px;border-radius:8px;border:1.6px solid var(--accent);background:var(--surface);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--accent);color:#fff}
+.tabpanel{position:absolute;box-sizing:border-box;border:2px solid var(--accent);border-radius:14px;background:var(--band);z-index:0;pointer-events:none}
+.ear{position:absolute;box-sizing:border-box;font:inherit;font-size:1.3rem;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--accent);border-bottom:none;border-radius:12px 12px 0 0;background:var(--surface);color:var(--muted);cursor:pointer;z-index:3;padding:0 10px;white-space:nowrap}
+.ear[aria-pressed=true]{background:var(--band);color:var(--ink)}
+.subbox{position:absolute;box-sizing:border-box;background:var(--red-soft);border:1.5px solid var(--red);border-left-width:5px;border-radius:6px;padding:7px 11px;font-size:.95rem;line-height:1.5;color:var(--ink);z-index:2}
+.subbox b{display:block;color:var(--red);font-size:1rem;margin-bottom:2px}
+.subline{stroke:var(--red);stroke-width:3;stroke-dasharray:10 6;fill:none}
+.node.side{border-style:dashed;border-color:var(--warn)}
+.node.side .tag{color:var(--warn)}
+.node.off{background:var(--dim-bg);border-color:var(--dim);border-style:solid}
+.node.off .tag,.node.off .ttl,.node.off .sub{color:var(--dim-ink)}
+.node.near{background:var(--accent-soft)}
+.node.side.near{background:var(--warn-soft)}
+.node.off.near{background:var(--dim-bg)}
+.node.sel{outline:3px solid var(--accent);outline-offset:3px}
+.node.off.sel{outline-color:var(--dim-ink)}
+.choices{display:flex;flex-direction:column;gap:6px;background:var(--band);border-radius:8px;padding:8px 8px 9px}
+.q{font-size:1.15rem;font-weight:900;color:var(--accent);line-height:1.4}
+.q::before{content:"分岐";font-size:.58rem;letter-spacing:.1em;color:var(--on-accent);background:var(--accent);border-radius:3px;padding:0 5px;margin-right:5px;vertical-align:1px}
+.opts{display:flex;flex-wrap:wrap;gap:4px}
+.opt{font-size:1.2rem;line-height:1.4;padding:3px 13px;border-radius:999px;background:var(--surface);border:1.6px solid var(--accent);color:var(--accent);font-weight:700;transition:background .2s}
+.opt:hover{background:var(--accent-soft)}
+.opt[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.cell.off .choices{background:var(--dim-bg)}
+.cell.off .q{color:var(--dim-ink)}
+.cell.off .q::before{background:var(--dim-ink)}
+.cell.off .opt{border-color:var(--dim);color:var(--dim-ink);background:var(--dim-bg)}
+.cell.off .opt[aria-pressed="true"]{background:var(--dim);color:var(--dim-ink)}
+.e{fill:none;stroke-width:8;stroke:var(--accent)}
+.e.off{stroke:var(--dim);stroke-width:5}
+.e.hot{stroke-width:11}
+.ah{fill:var(--accent);stroke:none}
+.ah.off{fill:var(--dim)}
+.el{font-family:var(--font);font-size:19px;font-weight:700;fill:var(--accent);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round}
+.el.off{fill:var(--dim-ink);font-weight:500}
+
+/* 右: 情報パネル */
+.rp{display:flex;flex-direction:column;gap:14px}
+.basis{position:relative}
+.bpanel{display:none}
+.basis summary{cursor:pointer;list-style:none;font-weight:700;font-size:.82rem}
+.basis summary::-webkit-details-marker{display:none}
+.basis[open]>.bpanel{display:block;position:absolute;left:0;top:calc(100% + 6px);z-index:30;width:min(760px,92vw);box-sizing:border-box;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 16px 12px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.basis table{border-collapse:collapse;width:100%;margin-top:10px;font-size:.8rem}
+.basis th,.basis td{border-top:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.basis th{color:var(--muted);font-weight:700;font-size:.74rem}
+.basis td:first-child{white-space:nowrap;font-weight:700}
+.basis .bn{margin:8px 0 2px;font-size:.78rem;color:var(--muted);line-height:1.7}
+.sec{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.sec h3{font-size:.7rem;letter-spacing:.1em;color:var(--muted);margin:0 0 8px;font-weight:700}
+.sec h4{font-size:.76rem;margin:12px 0 4px;color:var(--ink)}
+.hd .tg{font-size:.7rem;letter-spacing:.1em;color:var(--accent);font-weight:700}
+.hd h2{font-size:1.2rem;font-weight:900;margin:0}
+.hd .sb{font-size:.82rem;color:var(--muted);margin:0 0 8px}
+.hd ul.bl{margin:0 0 8px;padding-left:1.4em;font-size:.92rem;line-height:1.8}
+.hd ul.bl li{margin:0 0 3px}
+.hd p{margin:0 0 8px;font-size:.92rem;line-height:1.8;text-wrap:pretty;line-break:strict}
+.links{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.links li{display:flex;flex-wrap:wrap;gap:3px 9px;align-items:baseline;font-size:.82rem}
+.dir{font-size:.66rem;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;line-height:1.6}
+.cond{font-weight:700}
+.go{background:none;border:none;color:var(--accent);padding:0;text-decoration:underline;text-underline-offset:3px;font-weight:700;font-size:.82rem;text-align:left}
+.badge{font-size:.66rem;font-weight:700;color:var(--dim-ink);border:1px solid var(--dim);border-radius:4px;padding:0 6px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+.br{border:1.5px solid var(--line);border-radius:8px;padding:10px 11px 11px;margin-bottom:10px;background:var(--surface)}
+.br:last-child{margin-bottom:0}
+.br.cur{border-color:var(--accent);background:var(--band)}
+.br.off{background:var(--dim-bg)}
+.br-q{font-size:.86rem;font-weight:900;color:var(--accent);line-height:1.4}
+.br-n{font-size:.68rem;color:var(--muted);margin-bottom:7px}
+.br.off .br-q{color:var(--dim-ink)}
+.row{width:100%;text-align:left;position:relative;display:flex;flex-direction:column;gap:1px;background:var(--surface);border:1.5px solid var(--accent);border-radius:8px;padding:7px 10px 8px 32px;margin-top:6px}
+.row .dot{position:absolute;left:9px;top:10px;width:15px;height:15px;border-radius:50%;border:2px solid var(--accent);background:var(--surface)}
+.row .rl{font-size:.86rem;font-weight:900;color:var(--accent);line-height:1.4}
+.row .rm{font-size:.72rem;color:var(--muted);line-height:1.5}
+.row .rt{font-size:.72rem;font-weight:700;line-height:1.5}
+.row:hover{background:var(--accent-soft)}
+.row[aria-pressed="true"]{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
+.row[aria-pressed="true"] .dot{background:var(--accent);box-shadow:inset 0 0 0 3px var(--surface)}
+.row.off{background:var(--dim-bg);border-color:var(--dim);box-shadow:none}
+.row.off .dot{border-color:var(--dim);background:var(--dim-bg)}
+.row.off .rl,.row.off .rm,.row.off .rt{color:var(--dim-ink)}
+.laws,.docs,.todo{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;font-size:.86rem}
+.laws li b{display:block;font-size:.84rem}
+.laws li span{color:var(--muted);font-size:.8rem}
+.docs li,.todo li{position:relative;padding-left:1.15em}
+.docs li b{font-size:.84rem}
+.docs .dm{display:block;color:var(--muted);font-size:.78rem;line-height:1.5}
+.none{margin:0;font-size:.82rem;color:var(--muted)}
+.fn{margin:10px 0 0;font-size:.74rem;color:var(--muted)}
+.docs li::before{content:"";position:absolute;left:.1em;top:.62em;width:.5em;height:.65em;border:1.5px solid var(--accent);border-radius:1px}
+.todo li::before{content:"";position:absolute;left:.05em;top:.6em;width:.62em;height:.62em;border:1.5px solid var(--accent);border-radius:50%}
+.todo.cust li::before{border-color:var(--warn)}
+/* 上: 基本条件 */
+.conds{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px 14px}
+.conds.mini{padding:7px 14px}
+.cd-sum{display:flex;flex-wrap:wrap;gap:3px 16px;align-items:baseline;font-size:.8rem}
+.cd-sum>b:first-child{font-size:.84rem;font-weight:900}
+.cd-sum span b{color:var(--accent);margin-left:2px}
+.cd-sum .cs-r{margin-left:auto}
+.cd-h{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;margin-bottom:8px}
+.cd-h b{font-size:.92rem;font-weight:900}
+.cd-h span{font-size:.74rem;color:var(--muted)}
+.cd-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px 18px;align-items:start}
+.cd{min-width:0;display:flex;flex-direction:column;gap:6px}
+.cd-q{font-size:.86rem;font-weight:900;color:var(--accent);line-height:1.45}
+.cd-o{display:flex;flex-wrap:wrap;gap:6px}
+.copt{font-size:.84rem;line-height:1.4;padding:4px 13px;border-radius:8px;background:var(--surface);border:1.6px solid var(--accent);color:var(--accent);font-weight:700}
+.copt:hover{background:var(--accent-soft)}
+.copt[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.cd-d{margin:0;font-size:.76rem;color:var(--muted);line-height:1.6;text-wrap:pretty;line-break:strict}
+.cd-t{align-self:flex-start;background:none;border:none;padding:0;font-size:.74rem;font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.tr{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.tr li{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;font-size:.78rem;line-height:1.5}
+.tr b{font-size:.8rem}
+.trn{color:var(--muted);font-size:.74rem}
+.st{font-size:.64rem;font-weight:700;border-radius:4px;padding:0 6px;line-height:1.6;border:1px solid}
+.st.on{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+.st.off{color:var(--dim-ink);background:var(--dim-bg);border-color:var(--dim)}
+.st.maybe{color:var(--warn);background:var(--warn-soft);border-color:var(--warn)}
+@media (prefers-reduced-motion:reduce){.node,.opt{transition:none}}
+</style>
+
+<div class="app">
+
+  <main class="main" id="main">
+  <header class="top">
+    <h1>土壌汚染対策法フローナビ<small class="samp" title="公開前に外します">サンプル版</small></h1>
+    <details class="basis" id="basis">
+        <summary class="chip">根拠となる法令 ▾</summary><div class="bpanel">
+        <table>
+          <thead><tr><th>区分</th><th>名称</th><th>施行日・改訂日</th></tr></thead>
+          <tbody>
+            <tr><td>法律</td><td>土壌汚染対策法(平成14年法律第53号)。直近の大きな改正は、平成29年法律第33号</td><td>平成15年2月15日施行。平成29年の改正は、平成31年4月1日に全面施行</td></tr>
+            <tr><td>政令</td><td>土壌汚染対策法施行令(平成14年政令第336号)</td><td>平成15年2月15日施行(最新の改正の施行日は未確認)</td></tr>
+            <tr><td>規則</td><td>土壌汚染対策法施行規則(平成14年環境省令第29号)</td><td>直近の主な改正は、令和4年3月24日公布、令和4年7月1日施行</td></tr>
+            <tr><td>告示</td><td>測定方法の告示(環境省告示第38号・第39号・第40号)</td><td>令和7年3月31日公布、令和7年4月1日施行</td></tr>
+            <tr><td>ガイドライン</td><td>土壌汚染対策法に基づく調査及び措置に関するガイドライン(第1編・改訂第3.1版)</td><td>令和4年8月31日</td></tr>
+          </tbody>
+        </table>
+        <p class="bn">環境省の公表では、「法令の三段対照表」の最新の施行版は、令和7年6月1日施行版です。公布済みで未施行の改正は、確認した範囲では見つかっていません。このフローの図は、ガイドラインの図1.1.1-1と図1.5-1をもとにしており、その版は未確認です。</p>
+        <p class="bn"><b>確認日:2026年10月8日</b>(環境省・東京都環境局・JEMAIの掲載で確認。原文との突き合わせは、公開前に必要です)</p>
+      </div></details>
+    <div class="bar">
+      <button class="chip" id="reset" type="button">すべて解除</button>
+      <button class="chip" id="fsBtn" type="button">全画面</button>
+      <span class="sep"></span>
+      <span class="gl">説明モード</span><button class="chip" id="prev" type="button">← 戻る</button><span class="pos" id="pos"></span><button class="chip" id="next" type="button">次へ →</button>
+
+    </div>
+  </header>
+  <section class="conds" id="conds" aria-label="基本条件"></section>
+    <section class="pane-l" id="paneL" aria-label="フロー図">
+      <div class="legend"><span><i></i>選択後も残るルート</span><span><i class="g"></i>選ばなかったルート</span></div>
+      <div class="fit" id="fit"><div class="flow" id="flow"><svg class="lines" id="lines" aria-hidden="true"></svg></div></div>
+    </section>
+    <div class="split" id="split" role="separator" aria-orientation="vertical" aria-label="左右の幅を調整(ドラッグ、矢印キー、ダブルクリックで元に戻す)" tabindex="0"></div>
+    <section class="pane-r" id="paneR" aria-live="polite"><div class="rp" id="panel"></div></section>
+  <div class="mdl" id="mdl" hidden role="dialog" aria-modal="true" aria-labelledby="mdlT"><div class="box"><h3 id="mdlT">選択をすべて解除しますか?</h3><p>基本条件の回答と、分岐の選択が、すべてもとに戻ります。</p><div class="act"><button class="chip" id="mdlNo" type="button">キャンセル</button><button class="chip danger" id="mdlYes" type="button">すべて解除する</button></div></div></div>
+  </main>
+</div>
+
+<script>
+(function(){
+  /* ===== データ(ここを書き換えるとフローと解説が変わる) =====
+     c=列(1〜7) r=行。分かれ道の箱には、選択肢が自動でその下と右の「分岐条件の選択」に付く。
+     laws=[条文, 要点] docs=関係書類 ask=お客様にお願いすること work=当社の作業 */
+  var NODES=[
+    {id:'A',c:4,r:1,tag:'契機',title:'調査の契機',sub:'法3条・4条・5条・14条(任意)',
+     body:'まず、画面上部の「最初に確認すること」をご確認ください。「特定有害物質を使用する特定施設はあったか」と「敷地全体の面積は」の答えで、どの法律による調査になるかが決まります。</p><ul class="bl"><li>法3条は、特定施設の使用を廃止するときに、調査の義務が生じます。</li><li>法4条は、3,000㎡以上(特定施設が使われている敷地は900㎡以上)の土地の形質変更をするときに届出が必要で、汚染のおそれがあると知事が認めると、調査を命じられます。</li><li>法5条は、これらの条件にかかわらず、健康被害のおそれがあると知事が認めたときに、調査が命じられます。</li><li>法14条は、義務のない自主調査をしたうえで、区域指定を申請する場合です。</li></ul><p>分からない項目は「不明」を選ぶと、見込みが絞られずに表示されます。きっかけによって、その後の手続きと期限が変わります。',
+     laws:[['法第14条','自主調査の結果をもとにした、区域指定の申請(任意)'],['法第3条','有害物質使用特定施設の使用が廃止されたときの調査'],['法第4条','一定規模以上の形質変更の届出と、調査命令'],['法第5条','健康被害のおそれがある土地の調査命令']],
+     docs:['施設の使用廃止の届出書(法3条)','土地の形質変更の届出書(法4条)','知事からの調査命令書(法5条)'],
+     ask:['土地の利用履歴と、現在の計画(売却・開発など)を教えてください','届出書や命令書があればご提供ください'],
+     work:['契機と適用される条文の確認','調査の義務と期限の確認','自主調査の場合は、14条申請の意味(区域指定を受けること)の確認']},
+    {id:'B',c:4,r:2,tag:'地歴調査',title:'情報の入手・把握',sub:'汚染のおそれがあるかを判断',
+     body:'登記簿、古い地図、住宅地図、航空写真、聞き取りなどから、過去の土地の使われ方を調べ、汚染のおそれを判断します。法3条の場合は、おそれのある特定有害物質の種類について、知事への通知の申請と通知があります。汚染のおそれがなければ、ここで調査は終わります。',
+     laws:[['法第3条','特定有害物質の種類の通知の申請'],['調査ガイドライン','地歴調査の方法']],
+     docs:['登記事項証明書','旧公図・古地図・住宅地図','航空写真','事業所の変遷が分かる図面・届出書'],
+     ask:['過去の所有者・使用者・工場などの情報があればご提供ください','関係者への聞き取りにご協力ください'],
+     work:['資料の収集と整理','現地の踏査','関係者への聞き取り','汚染のおそれの判断']},
+    {id:'X1',c:1,r:3,term:1,tag:'終了',title:'調査終了',sub:'汚染のおそれなし',
+     body:'地歴調査の結果、汚染のおそれがないと判断された場合は、試料採取等を行わずに終了します。判断の根拠は、報告書にまとめて保管します。',
+     laws:[['調査ガイドライン','汚染のおそれがない場合の取扱い']],
+     docs:['地歴調査報告書'],ask:['報告書を保管してください'],work:['判断の根拠の整理','報告書の作成']},
+    {id:'C',c:4,r:3,tag:'由来の区分',title:'対象物質の選定と区分',sub:'由来で3つに分かれる。調査の省略も選べる',
+     body:'試料採取等を行う特定有害物質を選び、汚染のおそれの由来に応じて、自然由来、人為等由来、水面埋立て土砂由来の3つに区分します。区分によって、調査の進め方が変わります。試料採取等を行わず、基準不適合とみなして進む「調査の省略」も選べます。',
+     laws:[['調査ガイドライン 図1.5-1','対象物質の選定と、由来に応じた区分']],
+     docs:['地歴調査の結果','特定有害物質の使用履歴の資料'],
+     ask:['盛土や埋立ての履歴があれば、時期と土砂の出所をお知らせください'],work:['試料採取等の対象物質の選定','由来の区分']},
+    {id:'D2',c:4,r:5,tag:'試料採取等調査',title:'人為等由来汚染調査',sub:'区画ごとに、おそれの区分に応じた格子で調査',
+     body:'工場や事業所など、人の活動が原因と考えられる場合の調査です。地歴調査の結果で、土地は区画ごとに「汚染のおそれが少ない」「比較的多い」「多い」に分けられています。おそれが少ない区画は、30m格子を単位に、代表の地点で土壌を採取します。おそれが比較的多い、または多い区画は、10m格子を単位に、全区画で土壌を採取します。敷地の中に両方の区画がある場合は、区画ごとに、それぞれの方法で調査します。採取した土壌は分析し、土壌溶出量基準・土壌含有量基準と比べて評価します。調査の地点は、おそれが多い区画ほど増えるため、期間と費用の目安も大きくなります。',
+     laws:[['調査ガイドライン 図1.5-1','人為等由来の調査の流れ'],['施行規則','試料採取等の方法']],
+     docs:['施設の配置図','有害物質の使用・保管場所が分かる資料','区画図・採取地点図','分析結果報告書'],
+     ask:['施設の配置図と、有害物質の保管・使用場所が分かる資料をご提供ください','採取日の立ち入りと、地下埋設物の図面をご用意ください','調査の範囲に建物や舗装がある場合は、事前にお知らせください'],work:['汚染のおそれの区分の確認(区画ごと)','30m格子・10m格子の設定','土壌の採取と分析','結果の評価']},
+    {id:'D1',c:'3/4',r:5,tag:'試料採取等調査',title:'自然由来汚染調査',sub:'区画の選定 → 採取 → 評価',
+     body:'自然に含まれる有害物質が原因と考えられる場合の調査です。試料採取等を行う区画を選び、土壌を採取して分析し、結果を評価します。',
+     laws:[['調査ガイドライン 図1.5-1','自然由来の調査の流れ']],
+     docs:['地質図','近隣の調査結果'],ask:['周辺の地質や、近隣の調査結果があればご提供ください'],work:['区画の選定','土壌の採取と分析','結果の評価']},
+    {id:'D3',c:7,r:5,tag:'試料採取等調査',title:'水面埋立て土砂由来汚染調査',sub:'区画の選定 → 採取 → 評価',
+     body:'公有水面の埋立てに使われた土砂が原因と考えられる場合の調査です。試料採取等を行う区画を選び、土壌を採取して分析し、結果を評価します。',
+     laws:[['調査ガイドライン 図1.5-1','水面埋立て土砂由来の調査の流れ']],
+     docs:['埋立ての関係書類','土砂の出所が分かる資料'],ask:['埋立ての時期と、土砂の出所が分かる資料をご提供ください'],work:['区画の選定','土壌の採取と分析','結果の評価']},
+    {id:'X14',c:'1/3',r:5,tag:'法14条(自主調査)',title:'14条用の試料採取等調査',sub:'義務のない自主調査',
+     body:'法3〜5条の義務がなくても、土地の所有者等が自分で調査をして、基準を超えた結果をもとに、法14条で区域指定を申請できます。調査は、環境大臣が指定した指定調査機関が、法定の調査と同じ方法で行います。【要確認】地歴調査の扱いなど、細かな要件。',
+     laws:[['法第14条','自主調査の結果をもとにした区域指定の申請(任意)']],
+     docs:['調査の結果報告書','分析結果'],ask:['自主調査の目的(売買・開発など)と、区域指定を受ける意向を教えてください','土地の利用履歴の資料をご提供ください'],work:['指定調査機関による試料採取等調査','申請の要否の相談']},
+    {id:'S',c:7,r:6,tag:'調査の省略',title:'調査を省略',sub:'省く段階で、みなし方が変わる',
+     body:'調査を行わず、土地の汚染状態が基準に適合しない(不適合)ものとみなして、手続きを進めます。調査の期間と費用を省けます。そのかわり、土地全体が不適合として扱われるため、区域の範囲や、措置の対象が大きくなる場合があります。どの段階から省くかで、みなし方が変わります。地歴調査から省略する場合は、汚染のおそれの有無や由来の区分を確認しないため、みなし方がいちばん重くなります。ガイドラインの図では、第二溶出量基準と土壌含有量基準の両方に適合しないものとみなす扱い(赤の破線)にあたると読み取れます。試料採取等調査から省略する場合は、地歴調査で由来の区分が分かっている分、みなし方が軽くなる場合があります。図では、由来の区分ごとに、土壌溶出量基準に適合しないとみなす扱い(青の破線)や、第二溶出量基準と含有量基準の不適合とみなす扱い(赤の破線)などに分かれています。どの扱いになるかは仮置きで、ガイドライン本文で確認が必要です。',
+     laws:[['調査ガイドライン 図1.5-1','調査の省略(みなし方は省く段階で異なる)']],
+     docs:['調査を省略する旨の資料(様式は要確認)','地歴調査の結果資料(試料採取等調査から省略する場合)'],
+     ask:['調査を省略すると、措置の範囲や費用が大きくなる場合があることを、事前にご確認ください','省く段階によって、みなし方と、措置の範囲が変わります。どこから省くかを、ご相談ください'],work:['省略した場合と、調査をした場合の比較(期間・費用・措置の範囲)','省く段階ごとのみなし方の確認','省略を選ぶ場合の手続きの確認']},
+    {id:'G',c:4,r:6,tag:'報告・申請',title:'調査結果の報告・申請',sub:'義務の調査は報告、自主調査は14条の申請',
+     body:'調査の結果を、土地の所有者等が都道府県知事に提出します。どの調査を通った場合も、ここでひとつにまとまります。法3条〜5条の調査は、義務としての「報告」です。自主調査の場合は、法14条の「申請」で、任意です(右上の「14条用の試料採取等調査」から進みます)。申請は、基準を超えた場合のみ行えます。基準に適合した場合は申請できません(次の「汚染状態の判断」の適合のルートは、14条申請では使いません)。申請して区域に指定されると、台帳に載ります。売買や土地の評価にも影響するため、申請の前に検討が必要です。【要確認】申請できる者・添付書類など。',
+     laws:[['法第3条〜第5条','調査結果の報告(義務)'],['法第14条','区域指定の申請(任意・自主調査)']],
+     docs:['土壌汚染状況調査結果報告書','14条申請書(自主調査の場合)'],ask:['報告書の内容をご確認のうえ、提出にご協力ください','自主調査では、区域指定を申請するかどうか、事前にご判断ください'],work:['報告書の作成','知事への提出・申請の支援']},
+    {id:'H',c:4,r:7,tag:'基準への適合性',title:'汚染状態の判断',sub:'土壌溶出量・土壌含有量の基準',
+     body:'報告された汚染状態が、基準に適合しているかを、都道府県知事が判断します。すべて適合していれば、規制の対象外となります。',
+     laws:[['法第6条','区域指定の要件'],['施行規則','土壌溶出量基準・土壌含有量基準']],
+     docs:['調査結果報告書','分析結果'],ask:['知事からの問い合わせへの対応にご協力ください'],work:['知事からの問い合わせへの対応']},
+    {id:'X2',c:1,r:8,term:1,tag:'終了',title:'規制対象外',sub:'基準に適合',
+     body:'すべての項目が基準に適合していれば、区域の指定はなく、手続きは終了します。',
+     laws:[['法第6条','区域指定の要件']],docs:['調査報告書','分析結果'],ask:['調査報告書と分析結果を保管してください'],work:['資料の保管の案内']},
+    {id:'I',c:4,r:8,tag:'健康被害のおそれ',title:'該当性の判断',sub:'摂取経路があるかで分かれる',
+     body:'基準を超えた土地について、人の健康被害が生ずるおそれがあるかを、都道府県知事が判断します。汚染された土壌や地下水を、人が口にする経路があるかどうかが目安です。',
+     laws:[['法第6条','要措置区域'],['法第11条','形質変更時要届出区域']],
+     docs:['地下水の利用状況の資料','周辺の井戸の情報'],ask:['地下水の利用状況(井戸の有無など)を教えてください','周辺の飲用井戸の情報があればご提供ください'],work:['摂取経路の整理']},
+    {id:'J1',g:'P',r:10,cb:'1/4',cs:'3/6',tag:'区域の指定',title:'要措置区域',sub:'知事が指定し、公示・台帳に記載',
+     body:'健康被害が生ずるおそれがある土地は、要措置区域に指定されます。指定は公示され、台帳に記載されて、公に閲覧できるようになります。ここから下は、要措置区域になった場合の流れです。指定されるかどうかは知事の判断のため、決まる前の説明には「両方表示」も使えます。',
+     laws:[['法第6条','要措置区域の指定と公示']],
+     docs:['指定の公示','要措置区域の台帳'],ask:['区域指定後の土地の使い方について、早めにご相談ください'],work:['指示される措置の内容の確認']},
+    {id:'J2',g:'Q',r:10,cb:'5/8',cs:'3/6',tag:'区域の指定',title:'形質変更時要届出区域',sub:'知事が指定し、公示・台帳に記載',
+     body:'健康被害が生ずるおそれがない土地は、形質変更時要届出区域に指定されます。指定は公示され、台帳に記載されて、公に閲覧できるようになります。ここから下は、形質変更時要届出区域になった場合の流れです。',
+     laws:[['法第11条','形質変更時要届出区域の指定と公示']],
+     docs:['指定の公示','形質変更時要届出区域の台帳'],ask:['今後の工事予定がある場合は、早めにお知らせください'],work:['届出が必要な行為の確認']},
+    {id:'P1',g:'P',r:11,cb:'1/4',cs:'3/6',tag:'要措置区域',title:'措置の選定',sub:'超過した基準で、必要な措置が変わる',
+     body:'要措置区域では、汚染の状態に応じた措置が必要です。超えた基準が土壌含有量基準なら「直接摂取」、土壌溶出量基準なら「地下水経由の摂取」を防ぐ措置になります。両方を超えている土地では、両方の措置が必要です。知事が指示する措置(指示措置)が基本で、同等以上の効果がある措置(指示措置等)を選ぶこともできます。',
+     laws:[['法第7条','措置の指示'],['施行規則 別表第3・第4','措置の種類と対象']],
+     docs:['汚染状態の調査結果','措置の比較検討資料'],ask:['土地の将来の使い方(建物・舗装・緑地など)を教えてください','工期と予算の目安をお知らせください'],work:['超過基準と汚染範囲の整理','措置の候補の比較(効果・工期・費用)']},
+    {id:'P2a',g:'P',r:12,cb:'1/2',cs:'3/4',tag:'直接摂取の防止',title:'直接摂取の措置',sub:'含有量基準の超過',
+     body:'汚染された土を、人が直接口にしたり触れたりしないようにする措置です。原則は「盛土」(汚染のない土を50cm以上かぶせ、植生などで保護)で、ほかに次の方法があります。舗装(アスファルト3cm以上またはコンクリート10cm以上)、立入禁止、土壌入換え、土壌汚染の除去(掘削除去など)。【要確認】厚さなどの数値は、ガイドライン第5章で最終確認します。',
+     laws:[['施行規則 別表第3','直接摂取のおそれの措置']],
+     docs:['盛土・舗装の設計図','施工計画書'],ask:['土地の利用予定(舗装・緑地など)に合う方法を選びます'],work:['措置方法の設計','施工計画の作成']},
+    {id:'P2b',g:'P',r:12,cb:'3/4',cs:'5/6',tag:'地下水経由の防止',title:'地下水経由の措置',sub:'溶出量基準の超過',
+     body:'汚染が地下水に入って人が飲むことを防ぐ措置です。原則は「原位置封じ込め」(第二溶出量基準以下の土地)で、ほかに次の方法があります。遮水工封じ込め、遮断工封じ込め(鉄筋コンクリート35cm以上など)、原位置不溶化、不溶化埋め戻し(第二溶出量基準超過は不可)、土壌汚染の除去。第二溶出量基準を超える土地は、原則として汚染の除去などが必要です。いずれも、措置のあとに地下水のモニタリングが必要です。【要確認】',
+     laws:[['施行規則 別表第4','地下水等経由の措置']],
+     docs:['封じ込め・不溶化の設計図','地下水モニタリング計画'],ask:['地下水の利用状況と、近くの井戸の情報を教えてください'],work:['措置方法の設計','モニタリング計画の作成']},
+    {id:'P3',g:'P',r:13,cb:'1/4',cs:'3/6',tag:'計画の提出',title:'汚染除去等計画の提出',sub:'措置の工事の前に知事へ',
+     body:'指示を受けた土地の所有者等は、措置の内容・工事の方法・期間を書いた汚染除去等計画を、知事に提出します。知事が内容を確認し、適切でなければ変更を命じます。計画の提出期限や、変更命令を受ける場合の要件は【要確認】です。',
+     laws:[['法第7条第4項','汚染除去等計画の提出'],['施行規則','計画の記載事項']],
+     docs:['汚染除去等計画書','措置の設計図・工程表','周辺への影響の対策'],ask:['計画書に署名する土地の所有者等を教えてください'],work:['計画書の作成','知事への提出と協議']},
+    {id:'P4',g:'P',r:14,cb:'1/4',cs:'3/6',tag:'措置の実施',title:'措置の工事',sub:'区域内の形質変更は原則禁止',
+     body:'計画に沿って措置の工事をします。区域内での土地の形質変更は、原則として禁止されます。工事中も、汚染の飛散・流出を防ぐ対策が必要です。汚染土壌を区域の外へ出すときは、運び出す14日前までに知事への届出が必要で、運搬や処理の基準も守ります。',
+     laws:[['法第9条','土地の形質変更の禁止'],['法第16条','汚染土壌の搬出届出'],['法第17条〜','運搬・処理の基準']],
+     docs:['汚染土壌の搬出届出書','管理票(マニフェスト)','施工記録'],ask:['工事中の立入や搬出経路の調整にご協力ください'],work:['措置の工事','搬出の手続と管理票の管理']},
+    {id:'P5',g:'P',r:15,cb:'1/4',cs:'3/6',tag:'措置の確認',title:'モニタリングと完了報告',sub:'効果を確かめ、知事へ報告',
+     body:'封じ込めなどの措置では、地下水のモニタリングで効果を確認します。例えば、地下水の水質を、一定の頻度で、一定の期間にわたり測定します。頻度や期間は措置の種類で異なります(目安:年4回程度、2年程度)【要確認】。措置が終わったら、完了報告書を知事に提出します。',
+     laws:[['法第7条','措置完了の報告'],['施行規則','地下水の水質の測定方法']],
+     docs:['地下水モニタリングの測定結果','措置の完了報告書'],ask:['モニタリングの井戸の保全にご協力ください'],work:['定期採水と分析','測定結果の整理と完了報告書の作成']},
+    {id:'P6',g:'P',r:16,cb:'1/4',cs:'3/6',tag:'区域の管理・解除',title:'解除または区域の変更',sub:'措置後は形質変更時要届出区域になることも',
+     body:'汚染の除去が完了し、基準に適合すれば、指定が解除されます。封じ込めなどで汚染が残る場合は、要措置区域から形質変更時要届出区域に変更され、右の「形質変更時要届出区域」のルールが適用されます。',
+     laws:[['法第6条第2項','要措置区域の解除'],['法第11条','形質変更時要届出区域への変更']],
+     docs:['解除の公示','区域の変更の公示'],ask:['措置の完了報告書と確認の資料を保管してください'],work:['解除や区域変更に必要な資料の整理']},
+    {id:'Q1',g:'Q',r:11,cb:'5/8',cs:'3/6',tag:'着手の前',title:'形質変更の届出',sub:'着手の14日前までに知事へ',
+     body:'区域内で土地の形質変更をするときは、着手の14日前までに知事へ届け出ます。目安として、次の行為が対象です。10㎡以上かつ深さ50cm超の掘削、10㎡未満でも深さ3m超の掘削、措置の構造物を変える工事、ほかの区域との間での土の移動。添付書類は、施行方法の説明図、位置図、土地の状況の資料などです。【要確認】',
+     laws:[['法第12条','形質変更時の届出']],
+     docs:['形質変更届出書','施行方法の説明図','位置図・平面図'],ask:['工事の範囲(面積・深さ)と日程が決まったら、着工の前にお知らせください'],work:['届出の要否の判断','届出書の作成と提出']},
+    {id:'Q2',g:'Q',r:12,cb:'5/8',cs:'3/6',tag:'施行方法',title:'施行方法の基準の確認',sub:'飛散・揮発・流出を防ぐ',
+     body:'届け出る工事は、告示の施行方法の基準に合う必要があります。汚染土壌の飛散・揮発・流出の防止、地下水に接する掘削では告示の基準への適合、再利用する土は同じ区域内のみ、などです。基準に合わない計画は、変更を命じられます。【要確認】',
+     laws:[['法第12条第4項','計画変更命令'],['施行規則','施行方法に関する基準']],
+     docs:['施行方法の基準への適合の確認資料'],ask:['現場の状況(地下水位など)の資料があればご提供ください'],work:['施工計画の確認','必要な対策の検討']},
+    {id:'Q3',g:'Q',r:13,cb:'5/8',cs:'3/6',tag:'工事',title:'形質変更の工事',sub:'非常災害は事後14日以内に届出',
+     body:'届け出た計画に沿って工事をします。非常災害のための応急措置は、着手のあとの14日以内に届け出ることができます。',
+     laws:[['法第12条','届出と事後の届出']],
+     docs:['施工記録'],ask:['工事中の変更が出たときは、すぐにお知らせください'],work:['工事の立会い','記録の作成']},
+    {id:'Q4',g:'Q',r:14,cb:'5/8',cs:'3/6',tag:'搬出',title:'汚染土の搬出・処理',sub:'区域外へ出すときは、別の届出',
+     body:'汚染土壌を区域の外へ出すときは、運び出す14日前までに知事へ届け出ます。運搬は基準を守り、処理は汚染土壌処理業の許可を受けた業者に委託して、管理票で受け渡しを確認します。管理票の保存期間は【要確認】です。',
+     laws:[['法第16条','汚染土壌の搬出届出'],['法第17条〜','運搬・処理の基準']],
+     docs:['汚染土壌の搬出届出書','管理票(マニフェスト)'],ask:['搬出先の希望があればお知らせください'],work:['搬出先の選定','届出と管理票の管理']},
+    {id:'Q5',g:'Q',r:15,cb:'5/8',cs:'3/6',tag:'区域の解除',title:'完了報告と区域の解除',sub:'指定の事由がなくなったとき',
+     body:'工事が終わったら、結果を整理して保管します。汚染がなくなるなど、指定の事由がなくなったと知事が認めたときは、指定が解除され、公示されます。',
+     laws:[['法第11条第2項','形質変更時要届出区域の解除']],
+     docs:['解除の公示','工事の完了の確認資料'],ask:['工事の記録と確認の資料を保管してください'],work:['解除に必要な資料の整理']}
+  ];
+
+  /* ===== 関係法令(細かい条項)と、必要書類(提出が必要な様式のみ) ===== */
+  var LAW2={
+    A:[['法第3条第1項','有害物質使用特定施設の使用を廃止したときの、土壌汚染状況調査の義務'],['法第3条第1項ただし書・規則第16条第1項','引き続き土地を使う場合の、調査の一時免除の確認'],['法第3条第7項','免除を受けた土地で、900㎡以上の形質変更をするときの届出'],['法第4条第1項','3,000㎡以上(特定施設の敷地は900㎡以上)の形質変更の届出(着手の30日前まで)'],['法第4条第2項・第3項','汚染のおそれがあると認められるときの、調査の命令と報告'],['法第5条第1項','健康被害のおそれがある土地の、調査の命令'],['法第14条・規則第54条','自主調査の結果をもとにした、区域指定の申請(任意)']],
+    B:[['法第3条第1項','調査の対象は、使用していた特定有害物質'],['規則第3条第4項','特定有害物質の種類の通知の申請'],['調査ガイドライン','地歴調査の方法']],
+    X14:[['法第14条','自主調査の結果をもとにした、区域指定の申請(任意)'],['規則第54条','指定の申請書の提出']],
+    G:[['法第3条第1項・規則第1条第2項','使用廃止に伴う調査の結果の報告'],['法第3条第8項・第4条第2項・第3項','命令等に基づく調査の結果の報告(規則第21条の6、第25条の3、第27条の2)'],['法第5条第1項・規則第30条の2第1項','健康被害のおそれによる調査の結果の報告'],['法第14条・規則第54条','自主調査の結果による区域指定の申請(任意)']],
+    J1:[['法第6条第1項','要措置区域の指定'],['法第6条第3項','指定の公示と、台帳への記載(台帳は公に閲覧できる)【要確認:項番号】']],
+    J2:[['法第11条第1項','形質変更時要届出区域の指定'],['法第11条第3項','指定の公示と、台帳への記載【要確認:項番号】'],['法第12条第2項','指定時にすでに着手している行為の届出(指定日から14日以内)']],
+    P1:[['法第7条第1項','知事が指示する措置(指示措置)'],['規則 別表第3','土壌含有量基準の超過(直接摂取)の措置の種類'],['規則 別表第4','土壌溶出量基準の超過(地下水経由)の措置の種類']],
+    P2a:[['規則 別表第3','盛土・舗装・立入禁止・土壌入換え・土壌汚染の除去'],['調査ガイドライン','盛土の厚さ(50cm以上)・舗装の厚さの目安【要確認】']],
+    P2b:[['規則 別表第4','原位置封じ込め・遮水工封じ込め・遮断工封じ込め・原位置不溶化・不溶化埋め戻し・土壌汚染の除去'],['規則第44条第1項・第50条第2項','帯水層の深さに係る確認の申請(必要な場合)'],['調査ガイドライン','第二溶出量基準による措置の選び方【要確認】']],
+    P3:[['法第7条第1項・第3項','汚染除去等計画の提出'],['規則第36条の3第1項・第37条','計画の記載事項と、変更の提出']],
+    P4:[['法第9条','要措置区域内の、土地の形質変更の禁止'],['規則第45条第1項','実施措置と一体として行う形質変更の確認(必要な場合)'],['法第16条第1項','汚染土壌を区域外へ搬出するときの届出(14日前まで)'],['法第17条・第20条','運搬の基準と、管理票(マニフェスト)'],['法第22条','汚染土壌処理業者への処理の委託']],
+    P5:[['法第7条第9項','工事完了報告・実施措置完了報告'],['規則第42条の2第2項・第4項','報告書の提出(様式第十、様式第十一)'],['規則第46条第1項・第50条第3項','地下水の水質の測定などが講じられている土地の形質変更の確認(必要な場合)'],['規則 別表第4・告示','地下水の水質の測定の方法【要確認】']],
+    P6:[['法第6条第2項','要措置区域の指定の解除'],['法第11条第1項','形質変更時要届出区域への指定の変更(汚染が残る場合)']],
+    Q1:[['法第12条第1項','形質変更の届出(着手の14日前まで)'],['規則第48条第1項・第51条第1項・第52条','届出書と添付書類'],['規則第49条の2第1項','施行管理方針の確認(必要な場合)']],
+    Q2:[['法第12条','届出に係る計画の変更命令【要確認:項番号】'],['規則第53条','施行方法に関する基準【要確認】'],['規則第52条の2第1項','施行管理方針の確認を受けた土地での届出']],
+    Q3:[['法第12条第1項','事前の届出に沿った工事'],['法第12条第3項','非常災害のための応急措置は、実施日から14日以内に届出']],
+    Q4:[['法第16条第1項','汚染土壌を区域外へ搬出するときの届出(14日前まで)'],['法第16条第2項','搬出の内容を変更するときの届出(14日前まで)'],['法第16条第3項','非常災害時の搬出の届出(搬出した日から14日以内)'],['法第17条・第20条','運搬の基準と、管理票(マニフェスト)'],['法第22条','汚染土壌処理業者への処理の委託'],['法第20条第6項・規則第74条','運搬・処理状況の確認ができないときの届出']],
+    Q5:[['法第11条第2項','形質変更時要届出区域の指定の解除']]
+  };
+  /* [様式, 名称, 根拠・期限] */
+  var DOC2={
+    A:[['様式第三','法第3条第1項ただし書の確認申請書','規則第16条第1項'],['様式第五','土地利用方法変更届出書','規則第19条(法第3条第5項)。利用方法を変える前に'],['様式第六','一定の規模以上の土地の形質の変更届出書','法第3条第7項・第4条第1項、規則第21条の2第1項・第23条第1項。法4条は着手の30日前まで']],
+    B:[['様式第二','特定有害物質の種類の通知申請書','規則第3条第4項']],
+    X14:[['様式第二十','指定の申請書','規則第54条(法第14条)']],
+    G:[['様式第一','土壌汚染状況調査結果報告書(使用廃止)','法第3条関係、規則第1条第2項'],['様式第七','土壌汚染状況調査結果報告書(命令等に基づく調査)','法第3条第8項・第4条第2項・第3項、規則第21条の6第1項・第25条の3第1項・第27条の2第1項'],['様式第八','土壌汚染状況調査結果報告書(法5条)','法第5条第1項、規則第30条の2第1項'],['様式第二十','指定の申請書(自主調査・法14条)','規則第54条']],
+    J2:[['様式第十五','形質変更時要届出区域内における土地の形質の変更届出書','指定時にすでに着手している行為は、指定日から14日以内(法第12条第2項)']],
+    P2b:[['様式第十二','帯水層の深さに係る確認申請書','規則第44条第1項・第50条第2項。必要な場合']],
+    P3:[['様式第九','汚染除去等計画書(新規・変更)','規則第36条の3第1項・第37条']],
+    P4:[['様式第十三','実施措置と一体として行われる土地の形質の変更の確認申請書','規則第45条第1項。必要な場合'],['様式第二十六','汚染土壌の区域外搬出届出書','規則第61条第1項(法第16条第1項)。搬出着手の14日前まで'],['様式第二十七','汚染土壌の区域外搬出変更届出書','規則第63条第1項。変更に係る行為の着手の14日前まで'],['様式第二十八','非常災害時における汚染土壌の区域外搬出届出書','規則第64条第1項。搬出した日から14日以内'],['様式第三十','搬出汚染土壌の運搬・処理状況確認届出書','規則第74条。管理票の確認ができないとき']],
+    P5:[['様式第十','工事完了報告書','規則第42条の2第2項'],['様式第十一','実施措置完了報告書','規則第42条の2第4項'],['様式第十四','地下水の水質の測定又は地下水汚染の拡大の防止が講じられている土地の形質の変更の確認申請書','規則第46条第1項・第50条第3項。必要な場合']],
+    Q1:[['様式第十五','形質変更時要届出区域内における土地の形質の変更届出書','規則第48条第1項・第51条第1項・第52条(法第12条第1項)。着手の14日前まで'],['様式第十六','施行管理方針に係る確認申請書・変更届出書','規則第49条の2第1項・第52条の6。必要な場合'],['様式第十七','施行管理方針の確認を受けた土地内における土地の形質の変更届出書','規則第52条の2第1項。必要な場合']],
+    Q3:[['様式第十五','形質変更時要届出区域内における土地の形質の変更届出書(非常災害の応急措置)','法第12条第3項。実施日から14日以内']],
+    Q4:[['様式第二十六','汚染土壌の区域外搬出届出書','規則第61条第1項(法第16条第1項)。搬出着手の14日前まで'],['様式第二十七','汚染土壌の区域外搬出変更届出書','規則第63条第1項。変更に係る行為の着手の14日前まで'],['様式第二十八','非常災害時における汚染土壌の区域外搬出届出書','規則第64条第1項。搬出した日から14日以内'],['様式第三十','搬出汚染土壌の運搬・処理状況確認届出書','規則第74条。管理票の確認ができないとき']]
+  };
+  NODES.forEach(function(n){if(LAW2[n.id])n.laws=LAW2[n.id];n.docs=DOC2[n.id]||[];});
+  /* [from, to, 選択肢の名前, 説明, 判断の目安] */
+  var EDGES=[
+    ['A','B','','契機が確定したら、情報の入手と地歴調査に進みます',''],
+    ['B','X1','おそれなし','汚染のおそれがないと判断されたとき','有害物質を使った・扱った履歴が確認できない'],
+    ['B','C','おそれあり','汚染のおそれがあると判断されたとき','有害物質を使った・扱った履歴や、盛土が確認された'],
+    ['B','S','地歴調査から省略','地歴調査から省略し、基準不適合とみなして進むとき','調査をせず、基準に適合しないものとみなす',null,'U'],
+    ['C','D1','自然由来の汚染のおそれ','汚染のおそれが、自然に含まれる物質によるとき','岩石や土壌に、自然に含まれる物質が原因と考えられる'],
+    ['C','D2','人為等由来の汚染のおそれ','汚染のおそれが、人の活動によるとき','工場や事業所など、人の活動が原因と考えられる',null,null,'R'],
+    ['C','D3','水面埋立て土砂由来の汚染のおそれ','汚染のおそれが、埋立ての土砂によるとき','公有水面の埋立てに使った土砂が原因と考えられる',0.64],
+    ['C','S','試料採取等調査から省略','地歴調査のあと、試料採取等を省略して基準不適合とみなして進むとき','調査をせず、基準に適合しないものとみなす',null,'U'],
+    ['D1','G','','評価が終わったら、結果の報告に進みます',''],
+    ['D2','G','','評価が終わったら、結果の報告に進みます',''],
+    ['D3','G','','評価が終わったら、結果の報告に進みます',''],
+    ['S','G','','省略したあとも、結果の報告に進みます(基準不適合として扱われます)','',null,'R'],
+    ['X14','G','','自主調査の結果は、報告・申請に進みます',''],
+    ['G','H','','報告を受けて、知事が汚染状態を判断します',''],
+    ['H','X2','適合','すべての項目が基準に適合したとき','溶出量基準・含有量基準を、すべて満たす'],
+    ['H','I','不適合','基準を超える項目があったとき','溶出量基準または含有量基準を超える項目がある'],
+    ['I','J1','該当する','健康被害が生ずるおそれがあるとき','汚染された土壌や地下水を、人が口にする経路がある',null,'T'],
+    ['I','J2','該当しない','健康被害が生ずるおそれがないとき','口にする経路がない、または遮断されている',null,'T'],
+    ['J1','P1','','指定後は、措置の選定に進みます',''],
+    ['P1','P2a','土壌含有量基準の超過','土壌含有量基準を超えるとき(直接摂取)','盛土・舗装などで、汚染土に触れる経路をなくす'],
+    ['P1','P2b','土壌溶出量基準の超過','土壌溶出量基準を超えるとき(地下水経由)','封じ込め・不溶化などで、地下水に汚染を出さない'],
+    ['P2a','P3','','措置が決まったら、計画の提出に進みます',''],
+    ['P2b','P3','','措置が決まったら、計画の提出に進みます',''],
+    ['P3','P4','','計画の確認を受けたら、工事に進みます',''],
+    ['P4','P5','','工事が終わったら、モニタリングと完了報告に進みます',''],
+    ['P5','P6','','完了を確認したら、解除または区域の変更に進みます',''],
+    ['J2','Q1','','指定後は、土地の形質変更の前に届出に進みます',''],
+    ['Q1','Q2','','届出のあと、施行方法の基準の確認に進みます',''],
+    ['Q2','Q3','','基準に合えば、工事に進みます',''],
+    ['Q3','Q4','','汚染土壌を区域外へ出すときは、搬出の手続に進みます',''],
+    ['Q4','Q5','','工事が終わったら、完了報告と解除に進みます','']
+  ];
+  /* ===== 基本条件(最初の質問) ===== */
+  var condOpen=false;
+  var cond={plan:null,fac:null,area:null},openDesc={plan:false,fac:false,area:false};
+  var QS=[
+    {k:'plan',q:'調査対象地の、今後の予定は?',
+     desc:'土地の予定によって、調査が必要になるきっかけが変わります。たとえば、建物の解体は、特定施設の廃止や、形質変更の届出(法4条)につながることがあります。売買は、法の義務ではありませんが、買主から、土壌汚染の有無の確認を求められることが多くあります。ここでは目安として、いちばん近い予定を選びます。',
+     opts:[['sale','売買'],['demo','解体'],['dev','造成・開発'],['none','予定なし'],['unk','不明']]},
+    {k:'fac',q:'特定有害物質を使用する特定施設は、あったか?',
+     desc:'特定施設とは、水質汚濁防止法で定められた施設(工場や事業場の設備など)のうち、特定有害物質(鉛、六価クロム、トリクロロエチレンなど)を、製造、使用、または処理するものです。現在はなく、過去にあった場合も「あった」を選びます。',
+     opts:[['yes','あった'],['no','なかった'],['unk','不明']]},
+    {k:'area',q:'敷地全体の面積は?',
+     desc:'形質変更の届出(法4条)の対象になる面積は、通常は3,000㎡以上です。特定施設が使われている敷地では、900㎡以上になります。実際には、形質変更をする土地の面積で判断するため、ここでは目安として敷地全体の面積を選びます。',
+     opts:[['s','900㎡未満'],['m','900㎡以上 3,000㎡未満'],['l','3,000㎡以上'],['unk','不明']]}
+  ];
+  function trig(){
+    var f=cond.fac,a=cond.area,r=[],t3,t4;
+    if(f==='unk')t3={st:'maybe',note:'特定施設の有無が分かれば、見込みが絞れます。'};
+    else if(f==='yes')t3={st:'on',note:'特定施設の使用を廃止するときに、調査の義務が生じます。使用を続ける間は、一時的に免除される場合があります。'};
+    else if(f==='no')t3={st:'off',note:'特定施設がないため、対象外です。'};
+    else t3={st:'maybe',note:'特定施設の有無で決まります。'};
+    if(f&&a&&f!=='unk'&&a!=='unk'){
+      var th=f==='yes'?900:3000,ok=f==='yes'?(a==='m'||a==='l'):(a==='l');
+      t4=ok?{st:'on',note:th.toLocaleString()+'㎡以上の形質変更をするときに、届出が必要になります。'}:{st:'off',note:th.toLocaleString()+'㎡未満のため、対象外です。'};
+    }else t4={st:'maybe',note:'特定施設の有無と、面積で決まります。'};
+    if(f==='no'&&a==='l')t4={st:'on',note:'3,000㎡以上の形質変更をするときに、届出が必要になります。'};
+    if(f==='no'&&(a==='s'||a==='m'))t4={st:'off',note:'3,000㎡未満のため、対象外です。'};
+    if(f==='yes'&&(a==='m'||a==='l'))t4={st:'on',note:'900㎡以上の形質変更をするときに、届出が必要になります。'};
+    if(f==='yes'&&a==='s')t4={st:'off',note:'900㎡未満のため、対象外です。'};
+    t3.id='3';t3.name='法第3条';t4.id='4';t4.name='法第4条';
+    return [t3,t4,{id:'14',name:'法第14条',st:'maybe',label:'任意',note:'自主調査の結果をもとに、土地の所有者等が区域指定を申請できます。基準を超えた場合のみです。'},{id:'5',name:'法第5条',st:'maybe',label:'いつでも',note:'健康被害のおそれがあると知事が認めたときに、調査の命令が出ます。条件にかかわらず、可能性があります。'}];
+  }
+  function aSub(){
+    var x14='・法14条(任意)';
+    if(cond.fac===null&&cond.area===null)return '法3条・4条・5条'+x14;
+    var n=trig().filter(function(t){return t.st!=='off'&&t.id!=='14';}).map(function(t){return '法'+t.id+'条';});
+    return (n.length===1?n[0]+'のみ':n.join('・'))+x14;
+  }
+  var condsEl=document.getElementById('conds');
+  function condSummary(){
+    var lab={plan:{sale:'売買',demo:'解体',dev:'造成・開発',none:'予定なし',unk:'不明'},fac:{yes:'あった',no:'なかった',unk:'不明'},area:{s:'900㎡未満',m:'900〜3,000㎡',l:'3,000㎡以上',unk:'不明'}};
+    return '<span>予定:<b>'+lab.plan[cond.plan]+'</b></span><span>特定施設:<b>'+lab.fac[cond.fac]+'</b></span><span>面積:<b>'+lab.area[cond.area]+'</b></span><span class="cs-r">→ 契機の見込み:<b>'+aSub()+'</b></span>';
+  }
+  function renderConds(){
+    var allDone=cond.plan!==null&&cond.fac!==null&&cond.area!==null;
+    if(allDone&&!condOpen){
+      condsEl.className='conds mini';
+      condsEl.innerHTML='<div class="cd-sum"><b>最初に確認すること</b>'+condSummary()+'<button type="button" class="cd-t" id="condEdit">変更する</button></div>';
+      document.getElementById('condEdit').addEventListener('click',function(){condOpen=true;renderConds();fitFlow();});
+      return;
+    }
+    condsEl.className='conds';
+    var h='<div class="cd-h"><b>最初に確認すること</b><span>3つとも選ぶと、1行にまとまります。分からないときは「不明」を選べます。</span>'+(allDone?'<button type="button" class="cd-t" id="condClose">閉じる</button>':'')+'</div><div class="cd-g">';
+    QS.forEach(function(Qd){
+      var v=cond[Qd.k],answered=v!==null,open=!!openDesc[Qd.k];
+      h+='<div class="cd"><div class="cd-q">'+Qd.q+'</div><div class="cd-o">';
+      Qd.opts.forEach(function(o){h+='<button type="button" class="copt" aria-pressed="'+(v===o[0]?'true':'false')+'" data-k="'+Qd.k+'" data-v="'+o[0]+'">'+o[1]+'</button>';});
+      h+='</div>';
+      if(answered)h+='<button type="button" class="cd-t" data-k="'+Qd.k+'" aria-expanded="'+(open?'true':'false')+'">'+(open?'説明を閉じる':'説明を見る')+'</button>';
+      if(!answered||open)h+='<p class="cd-d">'+Qd.desc+'</p>';
+      h+='</div>';
+    });
+    h+='<div class="cd"><div class="cd-q">調査の契機の見込み</div><ul class="tr">'+trig().map(function(t){
+      var lb=t.label||(t.st==='on'?'対象になりうる':t.st==='off'?'対象外':'未確定');
+      return '<li><span class="st '+t.st+'">'+lb+'</span><b>'+t.name+'</b><span class="trn">'+t.note+'</span></li>';
+    }).join('')+'</ul></div></div>';
+    condsEl.innerHTML=h;
+    var cc=document.getElementById('condClose');if(cc)cc.addEventListener('click',function(){condOpen=false;renderConds();fitFlow();});
+    Array.prototype.forEach.call(condsEl.querySelectorAll('.copt'),function(b){
+      b.addEventListener('click',function(){
+        var k=b.dataset.k;
+        if(cond[k]===b.dataset.v){cond[k]=null;openDesc[k]=false;}else{cond[k]=b.dataset.v;openDesc[k]=false;}
+        if(cond.plan!==null&&cond.fac!==null&&cond.area!==null)condOpen=false;
+        render(false);
+      });
+    });
+    Array.prototype.forEach.call(condsEl.querySelectorAll('.cd-t'),function(b){
+      b.addEventListener('click',function(){openDesc[b.dataset.k]=!openDesc[b.dataset.k];renderConds();fitFlow();});
+    });
+  }
+  var Q={P1:'超過している基準は?',B:'汚染のおそれは?(省略も選べる)',C:'おそれの由来区分は?',H:'基準に適合している?',I:'健康被害のおそれは?'};
+
+  /* ===== 状態 ===== */
+  var choice={};            /* 分かれ道の箱のid -> 選ばれた行き先のid */
+  var sel='A';
+  var FW=1500;               /* フロー図の基準幅(px)。画面に合わせて拡縮する */
+  var byId={},outs={},els={},cells={};
+  var flow=document.getElementById('flow'),svg=document.getElementById('lines'),fit=document.getElementById('fit');
+  var paneL=document.getElementById('paneL');
+  var NS='http://www.w3.org/2000/svg';
+  var reach={},onE={};
+  NODES.forEach(function(n){byId[n.id]=n;outs[n.id]=[];});
+  EDGES.forEach(function(e){outs[e[0]].push(e);});
+  function isBranch(id){return outs[id].length>1;}
+  function key(e){return e[0]+'>'+e[1];}
+  var BRANCHES=NODES.filter(function(n){return isBranch(n.id);});
+
+  function compute(){
+    reach={};onE={};
+    (function walk(id){
+      if(reach[id])return;reach[id]=1;
+      outs[id].forEach(function(e){
+        if(isBranch(id)&&choice[id]&&choice[id]!==e[1])return;
+        if(e[0]==='H'&&e[1]==='X2'&&(choice.C==='S'||choice.B==='S'))return;   /* 省略を選んだ場合は、基準不適合として扱う */
+        onE[key(e)]=1;walk(e[1]);
+      });
+    })('A');
+    (function(){reach['X14']=1;outs['X14'].forEach(function(e){onE[key(e)]=1;});})();
+  }
+  function nodeOn(id){return !!reach[id];}
+  function edgeOn(e){return !!onE[key(e)];}
+  function seq(){
+    var s=['A'],id='A';
+    while(outs[id].length){
+      var nx=outs[id].length===1?outs[id][0][1]:choice[id];
+      if(!nx||s.indexOf(nx)>-1)break;
+      s.push(nx);id=nx;
+    }
+    return s;
+  }
+  function toggle(from,to){
+    if(choice[from]===to)delete choice[from];else choice[from]=to;
+    sel=from;render(true);
+  }
+
+  /* ===== 作る(フロー図) ===== */
+  flow.style.width=FW+'px';
+  NODES.forEach(function(n){
+    var cell=document.createElement('div');cell.className='cell';
+    var b=document.createElement('button');
+    b.className='node'+(n.term?' side':'');b.type='button';
+    b.innerHTML='<span class="tag">'+n.tag+'</span><span class="ttl">'+n.title+'</span><span class="sub">'+n.sub+'</span>';
+    b.addEventListener('click',function(){sel=n.id;render(false);});
+    cell.appendChild(b);
+    if(isBranch(n.id)){
+      var ch=document.createElement('div');ch.className='choices';ch.setAttribute('role','group');
+      var q=document.createElement('div');q.className='q';q.textContent=Q[n.id]||'どちらに進む?';ch.appendChild(q);
+      var ops=document.createElement('div');ops.className='opts';
+      outs[n.id].forEach(function(e){
+        var o=document.createElement('button');
+        o.type='button';o.className='opt';o.textContent=e[2];o.dataset.node=n.id;o.dataset.to=e[1];o.title=e[4];
+        o.addEventListener('click',function(){toggle(n.id,e[1]);});
+        ops.appendChild(o);
+      });
+      ch.appendChild(ops);cell.appendChild(ch);
+    }
+    cell.style.gridColumn=n.g?n.cb:n.c;cell.style.gridRow=n.r;
+    flow.appendChild(cell);els[n.id]=b;cells[n.id]=cell;
+  });
+  var tabbar=document.createElement('div');tabbar.className='tabbar';
+  tabbar.innerHTML='<div class="tc">ここで図は一度切れます。区域の種類は知事の指定で決まるため、下の流れを選べます</div><div class="tabs" role="group" aria-label="区域の表示"><button type="button" data-t="P">要措置区域</button><button type="button" data-t="Q">形質変更時要届出区域</button><button type="button" data-t="B">両方表示</button></div>';
+  function tabMode(){return choice.I==='J1'?'P':choice.I==='J2'?'Q':'B';}
+  function setTab(t){if(t==='P')choice.I='J1';else if(t==='Q')choice.I='J2';else delete choice.I;render(false);}
+  Array.prototype.forEach.call(tabbar.querySelectorAll('button'),function(b){b.addEventListener('click',function(){setTab(b.dataset.t);});});
+  function hidden(id){return cells[id].style.display==='none';}
+  function applyTab(){
+    var m=tabMode();
+    NODES.forEach(function(n){
+      if(!n.g)return;
+      cells[n.id].style.display=(m==='B'||m===n.g)?'':'none';
+      var both=(m==='B');
+      var col=n.cb;
+      if(!both)col=n.cs;
+      if(n.id==='P2a'||n.id==='P2b')col=both?n.cb:n.cs;
+      cells[n.id].style.gridColumn=col;
+    });
+    Array.prototype.forEach.call(tabbar.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.t===m?'true':'false');});
+  }
+  (function(){var sp=document.createElement('div');sp.setAttribute('aria-hidden','true');sp.style.cssText='grid-column:4;grid-row:4;height:100px;pointer-events:none';flow.appendChild(sp);})();
+  function doReset(){choice={};cond={plan:null,fac:null,area:null};openDesc={plan:false,fac:false,area:false};condOpen=false;render(false);}
+  var mdl=document.getElementById('mdl');
+  function hasSel(){return Object.keys(choice).length>0||cond.plan!==null||cond.fac!==null||cond.area!==null;}
+  function askReset(){if(!hasSel()){doReset();return;}mdl.hidden=false;document.getElementById('mdlYes').focus();}
+  document.getElementById('reset').addEventListener('click',askReset);
+  document.getElementById('mdlNo').addEventListener('click',function(){mdl.hidden=true;});
+  document.getElementById('mdlYes').addEventListener('click',function(){mdl.hidden=true;doReset();});
+  mdl.addEventListener('click',function(e){if(e.target===mdl)mdl.hidden=true;});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mdl.hidden){mdl.hidden=true;e.stopPropagation();}},true);
+  document.getElementById('prev').addEventListener('click',function(){step(-1);});
+  document.getElementById('next').addEventListener('click',function(){step(1);});
+  function step(d){
+    var s=seq(),i=s.indexOf(sel);
+    var j=i<0?(d>0?0:s.length-1):i+d;
+    if(j<0||j>=s.length)return;
+    sel=s[j];render(true);
+  }
+
+  /* ===== 線(斜めの矢印) ===== */
+  function mk(tag,attrs){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
+  function box(id){var e=cells[id];return {cx:e.offsetLeft+e.offsetWidth/2,cy:e.offsetTop+e.offsetHeight/2,hw:e.offsetWidth/2+6,hh:e.offsetHeight/2+6};}
+  function exitFrac(b,dx,dy){var sx=dx?b.hw/Math.abs(dx):1e9,sy=dy?b.hh/Math.abs(dy):1e9;return Math.min(sx,sy);}
+  /* 省略のルート: 図の右端を通るコの字(U)と、同じ高さの横向きの矢印(H) */
+  function nbox(id){var c=cells[id],n=els[id];return {l:c.offsetLeft+n.offsetLeft,t:c.offsetTop+n.offsetTop,w:n.offsetWidth,h:n.offsetHeight};}
+  function drawSkip(e){
+    var S=nbox(e[0]),D=nbox(e[1]);
+    var on=edgeOn(e),hot=(e[0]===sel||e[1]===sel),cls=on?'':' off';
+    var L=hot?30:24,W=hot?17:13,d,tx,ty,g=[];
+    if(e[6]==='U'){
+      var xs=S.l+S.w+2,ys=S.t+S.h/2,xL=flow.offsetWidth-16-(e[0]==='C'?18:0);
+      tx=D.l+D.w+3;ty=D.t+D.h/2+(e[1]==='S'?(e[0]==='B'?-D.h*0.22:D.h*0.22):0);
+      d='M'+xs+' '+ys+'L'+xL+' '+ys+'L'+xL+' '+ty+'L'+(tx+L-2)+' '+ty;
+      if(e[2]){var t=mk('text',{x:(xs+xL)/2,y:ys-9,'text-anchor':'middle','class':'el'+cls});t.textContent=e[2];g.push(t);}
+    }else if(e[6]==='R'||e[6]==='M'){
+      var xs3=S.l-2,ys3=S.t+S.h/2,xm=(D.l+D.w+S.l)/2;
+      tx=D.l+D.w+3;ty=Math.max(D.t+12,Math.min(D.t+D.h-12,ys3));
+      d='M'+xs3+' '+ys3+'L'+xm+' '+ys3+'L'+xm+' '+ty+(e[6]==='M'?'':'L'+(tx+L-2)+' '+ty);
+    }else{
+      var ya=(S.t+S.h/2+D.t+D.h/2)/2;
+      var xs2=S.l-2;tx=D.l+D.w+3;ty=ya;
+      d='M'+xs2+' '+ya+'L'+(tx+L-2)+' '+ya;
+    }
+    g.unshift(mk('path',{d:d,'class':'e'+cls+(hot?' hot':'')}),
+      e[6]==='M'?mk('g',{}):mk('polygon',{points:tx+','+ty+' '+(tx+L)+','+(ty-W)+' '+(tx+L)+','+(ty+W),'class':'ah'+cls}));
+    return {on:on,els:g};
+  }
+  var SUBS=[
+    {id:'G',t:'都道府県(政令市)へ提出・申請',d:'報告書を知事(政令市の長)へ提出します。自主調査は、法14条の申請として提出します(任意)。'},
+    {id:'P3',g:'P',t:'都道府県(政令市)へ提出',d:'措置の前に、汚染除去等計画を知事(政令市の長)へ提出します。'},
+    {id:'Q1',g:'Q',t:'都道府県(政令市)へ届出',d:'着手の14日前までに、知事(政令市の長)へ届け出ます。'}
+  ];
+  function drawSubs(){
+    Array.prototype.forEach.call(flow.querySelectorAll('.subbox'),function(x){flow.removeChild(x);});
+    var m=tabMode(),c4=cells['I'];
+    var c4l=c4.offsetLeft,c4r=c4.offsetLeft+c4.offsetWidth;
+    SUBS.forEach(function(u){
+      var c=cells[u.id];if(!c||hidden(u.id))return;
+      var nb=nbox(u.id),y=nb.t+nb.h/2,x1,x2;
+      var right=(u.id==='P3'&&m==='B');
+      if(right){x1=nb.l+nb.w+4;x2=c4r;}
+      else if(u.id==='Q1'&&m==='B'){x1=c4l;x2=nb.l-4;}
+      else{x1=0;x2=nb.l-4;}
+      var w=Math.max(120,Math.min(240,x2-x1-16));
+      var bl=Math.max(x1,(x1+x2)/2-w/2);
+      if(u.g){   /* 届出する側の箱にだけつなぐ。反対側へは線を伸ばさない */
+        if(right){bl=x1+16;x2=bl+w;}else{bl=x2-w-16;x1=bl;}
+      }
+      svg.appendChild(mk('line',{x1:x1,y1:y,x2:x2,y2:y,'class':'subline'}));
+      var b=document.createElement('div');b.className='subbox';
+      b.style.left=bl+'px';b.style.width=w+'px';
+      b.innerHTML='<b>'+u.t+'</b>'+u.d;flow.appendChild(b);b.style.top=(y-b.offsetHeight/2)+'px';
+    });
+  }
+  var earPt={};
+  function drawTabs(){
+    Array.prototype.forEach.call(flow.querySelectorAll('.ear,.tabpanel'),function(x){flow.removeChild(x);});
+    var m=tabMode(),vis=hidden('J1')?cells['J2']:cells['J1'],c4=cells['I'];
+    var top=vis.offsetTop-26,W=flow.offsetWidth-110,bot=0,EH=46;
+    NODES.forEach(function(n){if(n.g&&!hidden(n.id))bot=Math.max(bot,cells[n.id].offsetTop+cells[n.id].offsetHeight);});
+    var pn=document.createElement('div');pn.className='tabpanel';
+    pn.style.cssText='left:0;top:'+top+'px;width:'+(W+14)+'px;height:'+(bot+26-top)+'px';flow.appendChild(pn);
+    var c4l=c4.offsetLeft,c4r=c4l+c4.offsetWidth;
+    var EARS=[{t:'P',l:'要措置区域',w:230,cx:(c4l-12)/2},{t:'B',l:'両方表示',w:130,cx:(c4l+c4r)/2},{t:'Q',l:'形質変更時要届出区域',w:300,cx:(c4r+12+W)/2}];
+    EARS.forEach(function(e){
+      var b=document.createElement('button');b.type='button';b.className='ear';b.textContent=e.l;
+      var on=(m===e.t);b.setAttribute('aria-pressed',on?'true':'false');
+      b.style.cssText='left:'+(e.cx-e.w/2)+'px;top:'+(top-EH)+'px;width:'+e.w+'px;height:'+(EH+(on?3:0))+'px';
+      b.addEventListener('click',function(){setTab(e.t);});
+      flow.appendChild(b);earPt[e.t]={x:e.cx,y:top-EH};
+    });
+  }
+  function draw(){
+    svg.setAttribute('width',flow.offsetWidth);svg.setAttribute('height',flow.offsetHeight);
+    while(svg.firstChild)svg.removeChild(svg.firstChild);
+    var items=[];
+    drawTabs();
+    EDGES.forEach(function(e){
+      if(e[6]==='T'){
+        var tp0=earPt[e[1]==='J1'?'P':'Q'],a0=box('I'),dx0=tp0.x-a0.cx,dy0=tp0.y-a0.cy,sa0=exitFrac(a0,dx0,dy0);
+        var X1=a0.cx+dx0*sa0,Y1=a0.cy+dy0*sa0,X2=tp0.x,Y2=tp0.y-2,ln=Math.sqrt((X2-X1)*(X2-X1)+(Y2-Y1)*(Y2-Y1))||1,ux0=(X2-X1)/ln,uy0=(Y2-Y1)/ln;
+        var on0=edgeOn(e),hot0=(e[0]===sel||e[1]===sel),L0=hot0?38:32,W0=hot0?21:17,cl=on0?'':' off';
+        var bx0=X2-ux0*L0,by0=Y2-uy0*L0;
+        var tt=mk('text',{x:X1+(X2-X1)*0.5,y:Y1+(Y2-Y1)*0.5+4,'text-anchor':'middle','class':'el'+cl});tt.textContent=e[2];
+        items.push({on:on0,els:[mk('line',{x1:X1,y1:Y1,x2:bx0+ux0*2,y2:by0+uy0*2,'class':'e'+cl+(hot0?' hot':'')}),mk('polygon',{points:X2+','+Y2+' '+(bx0-uy0*W0)+','+(by0+ux0*W0)+' '+(bx0+uy0*W0)+','+(by0-ux0*W0),'class':'ah'+cl}),tt]});
+        return;
+      }
+      if(false&&e[6]==='T'||(cells[e[0]]&&hidden(e[0]))||(cells[e[1]]&&hidden(e[1])))return;
+      if(e[6]==='U'||e[6]==='H'||e[6]==='R'||e[6]==='M'){items.push(drawSkip(e));return;}
+      var a=box(e[0]),b=box(e[1]),dx=b.cx-a.cx,dy=b.cy-a.cy;
+      var sa=exitFrac(a,dx,dy),sb=exitFrac(b,dx,dy);
+      var x1=a.cx+dx*sa,y1=a.cy+dy*sa,x2=b.cx-dx*sb,y2=b.cy-dy*sb;
+      var on=edgeOn(e),hot=(e[0]===sel||e[1]===sel);
+      var len=Math.sqrt((x2-x1)*(x2-x1)+(y2-y1)*(y2-y1))||1,ux=(x2-x1)/len,uy=(y2-y1)/len;
+      var L=hot?38:32,W=hot?21:17;
+      if(L>len*0.6)L=len*0.6;
+      var bx=x2-ux*L,by=y2-uy*L,cls=on?'':' off';
+      var g=[
+        mk('line',{x1:x1,y1:y1,x2:bx+ux*2,y2:by+uy*2,'class':'e'+cls+(hot?' hot':'')}),
+        mk('polygon',{points:x2+','+y2+' '+(bx-uy*W)+','+(by+ux*W)+' '+(bx+uy*W)+','+(by-ux*W),'class':'ah'+cls})
+      ];
+      if(e[2]&&isBranch(e[0])){
+        var tp=e[5]||0.5;var lx=x1+(x2-x1)*tp,ly=y1+(y2-y1)*tp+4;
+        if(e[7]==='R'){
+          var k=e[2].indexOf('由来の')+3,ls=[e[2].slice(0,k),e[2].slice(k)];
+          var t2=mk('text',{x:lx+18,y:ly-8,'text-anchor':'start','class':'el'+cls});
+          ls.forEach(function(w,i){var sp=mk('tspan',{x:lx+18,dy:i?22:0});sp.textContent=w;t2.appendChild(sp);});
+          g.push(t2);
+        }else{
+          var pa=e[0]==='P1'?(e[1]==='P2a'?'end':'start'):'middle';
+          var t=mk('text',{x:e[0]==='P1'?(pa==='end'?Math.max(lx-6,200):lx+6):lx,y:ly,'text-anchor':pa,'class':'el'+cls});
+          t.textContent=e[2];g.push(t);
+        }
+      }
+      items.push({on:on,els:g});
+    });
+    items.sort(function(a,b){return (a.on?1:0)-(b.on?1:0);});   /* グレーを先に描き、残るルートを上に重ねる */
+    items.forEach(function(it){it.els.forEach(function(x){svg.appendChild(x);});});
+    drawSubs();
+  }
+  /* 左半分の幅に合わせて、フロー図を拡縮する(狭い画面では原寸で横にスクロール) */
+  function fitFlow(){
+    var wide=window.innerWidth>=1000;
+    var avail=paneL.clientWidth-32;
+    var s=wide?Math.max(0.3,Math.min(2,avail/FW)):1;
+    flow.style.transform='scale('+s+')';
+    fit.style.width=(FW*s)+'px';
+    fit.style.height=(flow.offsetHeight*s)+'px';
+  }
+
+  /* ===== 右半分の情報 ===== */
+  function li(e,dir){
+    var other=dir==='前'?e[0]:e[1];
+    return '<li><span class="dir">'+dir+'</span><span class="cond">'+(e[2]||'つづく')+'</span>'+
+      '<span>'+e[3]+'</span><button type="button" class="go" data-id="'+other+'">'+byId[other].title+'へ</button>'+
+      (edgeOn(e)?'':'<span class="badge">選ばなかったルート</span>')+'</li>';
+  }
+  function list(cls,arr){return '<ul class="'+cls+'">'+arr.map(function(a){return '<li>'+a+'</li>';}).join('')+'</ul>';}
+  function panel(){
+    var n=byId[sel];
+    var ins=EDGES.filter(function(e){return e[1]===sel;}),os=outs[sel];
+    var links=ins.map(function(e){return li(e,'前');}).concat(os.map(function(e){return li(e,'次');}));
+    var h='<div class="sec hd"><div class="tg">'+n.tag+'</div><h2>'+n.title+'</h2><p class="sb">'+n.sub+'</p><p>'+n.body+'</p>'+
+      (links.length?'<ul class="links">'+links.join('')+'</ul>':'')+'</div>';
+    /* 左: 分岐条件の選択 */
+    var br='<div class="sec"><h3>分岐条件の選択(フロー図と共通)</h3>';
+    var shown=BRANCHES.filter(function(b){return b.id===sel;});
+    shown.forEach(function(b){
+      var on=nodeOn(b.id);
+      br+='<div class="br'+(b.id===sel?' cur':'')+(on?'':' off')+'" data-id="'+b.id+'"><div class="br-q">'+(Q[b.id]||'どちらに進む?')+'</div><div class="br-n">'+b.title+(b.sub?'('+b.sub+')':'')+'の後</div>';
+      outs[b.id].forEach(function(e){
+        var to=byId[e[1]],chosen=choice[b.id]===e[1];
+        br+='<button type="button" class="row'+(edgeOn(e)?'':' off')+'" aria-pressed="'+(chosen?'true':'false')+'" data-from="'+b.id+'" data-to="'+e[1]+'"><span class="dot"></span><span class="rl">'+e[2]+'</span><span class="rm">'+e[4]+'</span><span class="rt">→ '+to.title+'('+to.sub+')</span></button>';
+      });
+      br+='</div>';
+    });
+    br+='</div>';
+    if(!shown.length)br='';   /* 分岐のない箱では、この欄を出さない */
+    /* 右: 関係法律・関係書類・必要作業 */
+    var rt='<div class="stack">'+
+      '<div class="sec"><h3>関係法令と必要書類</h3><h4>関係法令</h4><ul class="laws">'+n.laws.map(function(l){return '<li><b>'+l[0]+'</b><span>'+l[1]+'</span></li>';}).join('')+'</ul>'+
+      '<h4>必要書類(提出が必要な様式)</h4>'+(n.docs.length?'<ul class="docs">'+n.docs.map(function(d){return '<li><b>'+d[0]+'</b> '+d[1]+'<span class="dm">'+d[2]+'</span></li>';}).join('')+'</ul>':'<p class="none">この段階で、提出が必要な様式はありません。</p>')+
+      '<p class="fn">条項・様式の番号は、公開前に原文で最終確認します。</p></div>'+
+      '<div class="sec"><h3>必要作業</h3><h4>お客様にお願いすること</h4>'+list('todo cust',n.ask)+'<h4>当社の作業</h4>'+list('todo',n.work)+'</div>'+
+    '</div>';
+    var p=document.getElementById('panel');
+    p.innerHTML=h+'<div class="cols">'+br+rt+'</div>';
+    Array.prototype.forEach.call(p.querySelectorAll('.go'),function(b){
+      b.addEventListener('click',function(){sel=b.dataset.id;render(true);});
+    });
+    Array.prototype.forEach.call(p.querySelectorAll('.row'),function(b){
+      b.addEventListener('click',function(){toggle(b.dataset.from,b.dataset.to);});
+    });
+  }
+
+  /* ===== 描画 ===== */
+  function render(scroll){
+    if(byId[sel]&&byId[sel].g&&tabMode()!=='B'&&tabMode()!==byId[sel].g)choice.I=byId[sel].g==='P'?'J1':'J2';
+    compute();applyTab();
+    byId.A.sub=aSub();els.A.querySelector('.sub').textContent=byId.A.sub;
+    renderConds();
+    var near={};near[sel]=1;
+    EDGES.forEach(function(e){if(e[0]===sel)near[e[1]]=1;if(e[1]===sel)near[e[0]]=1;});
+    NODES.forEach(function(n){
+      var on=nodeOn(n.id);
+      els[n.id].className='node'+(n.term?' side':'')+((n.id==='G'||n.id==='P3'||n.id==='Q1')?' sub':'')+(on?'':' off')+(near[n.id]?' near':'')+(n.id===sel?' sel':'');
+      els[n.id].setAttribute('aria-pressed',n.id===sel?'true':'false');
+      cells[n.id].className='cell'+(on?'':' off');
+    });
+    Array.prototype.forEach.call(flow.querySelectorAll('.opt'),function(o){
+      o.setAttribute('aria-pressed',choice[o.dataset.node]===o.dataset.to?'true':'false');
+    });
+    var s=seq(),i=s.indexOf(sel),last=s[s.length-1];
+    var waiting=isBranch(last)&&!choice[last];
+    document.getElementById('pos').textContent=i<0?'—':(i===s.length-1&&waiting?'分岐を選択':(i+1)+' / '+s.length);
+    document.getElementById('prev').disabled=(i===0);
+    document.getElementById('next').disabled=(i===s.length-1);
+    panel();
+    fitFlow();
+    draw();
+    if(scroll){   /* 右や説明モードで選んだときは、図の中で選択中の箱が見える位置へ */
+      var r=els[sel].getBoundingClientRect(),pr=paneL.getBoundingClientRect();
+      if(r.top<pr.top+40||r.bottom>pr.bottom-40){
+        var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+        els[sel].scrollIntoView({block:'center',inline:'nearest',behavior:rm?'auto':'smooth'});
+      }
+    }
+  }
+
+  /* ===== 左右の幅の調整と、表示部分の全画面 ===== */
+  var mainEl=document.getElementById('main'),splitEl=document.getElementById('split'),lr=60;
+  function setLR(v){
+    lr=Math.max(25,Math.min(80,v));
+    mainEl.style.gridTemplateColumns=lr+'fr 16px '+(100-lr)+'fr';
+    fitFlow();draw();
+  }
+  splitEl.addEventListener('pointerdown',function(ev){
+    ev.preventDefault();splitEl.classList.add('drag');
+    try{splitEl.setPointerCapture(ev.pointerId);}catch(e){}
+    function mv(e){var r=mainEl.getBoundingClientRect();setLR((e.clientX-r.left)/r.width*100);}
+    function up(){splitEl.classList.remove('drag');splitEl.removeEventListener('pointermove',mv);splitEl.removeEventListener('pointerup',up);splitEl.removeEventListener('pointercancel',up);}
+    splitEl.addEventListener('pointermove',mv);splitEl.addEventListener('pointerup',up);splitEl.addEventListener('pointercancel',up);
+  });
+  splitEl.addEventListener('dblclick',function(){setLR(60);});
+  splitEl.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){setLR(lr-3);e.preventDefault();}
+    else if(e.key==='ArrowRight'){setLR(lr+3);e.preventDefault();}
+    else if(e.key==='Home'){setLR(60);e.preventDefault();}
+  });
+  function setFull(on){
+    mainEl.classList.toggle('full',on);
+    document.getElementById('fsBtn').textContent=on?'全画面を終了':'全画面';
+    try{
+      if(on&&!document.fullscreenElement&&mainEl.requestFullscreen){var pr=mainEl.requestFullscreen();if(pr&&pr.catch)pr.catch(function(){});}
+      else if(!on&&document.fullscreenElement&&document.exitFullscreen){var q=document.exitFullscreen();if(q&&q.catch)q.catch(function(){});}
+    }catch(e){}
+    setTimeout(function(){fitFlow();draw();},60);
+  }
+  document.addEventListener('fullscreenchange',function(){
+    if(!document.fullscreenElement&&mainEl.classList.contains('full'))setFull(false);
+    else setTimeout(function(){fitFlow();draw();},60);
+  });
+  document.getElementById('fsBtn').addEventListener('click',function(){setFull(!mainEl.classList.contains('full'));});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mainEl.classList.contains('full'))setFull(false);});
+  window.addEventListener('resize',function(){fitFlow();draw();});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fitFlow();draw();});
+  render(false);
+})();
+</script>
+
+</body></html>
