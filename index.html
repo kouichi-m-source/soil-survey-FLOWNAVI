@@ -433,7 +433,7 @@ svg.lines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-
      opts:[['s','900㎡未満'],['m','900㎡以上 3,000㎡未満'],['l','3,000㎡以上'],['unk','不明']]}
   ];
   function trig(){
-    var f=cond.fac,a=cond.area,r=[],t3,t4;
+    var f=cond.fac,a=cond.area,t3,t4;
     if(f==='unk')t3={st:'maybe',note:'特定施設の有無が分かれば、見込みが絞れます。'};
     else if(f==='yes')t3={st:'on',note:'特定施設の使用を廃止するときに、調査の義務が生じます。使用を続ける間は、一時的に免除される場合があります。'};
     else if(f==='no')t3={st:'off',note:'特定施設がないため、対象外です。'};
@@ -442,10 +442,6 @@ svg.lines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-
       var th=f==='yes'?900:3000,ok=f==='yes'?(a==='m'||a==='l'):(a==='l');
       t4=ok?{st:'on',note:th.toLocaleString()+'㎡以上の形質変更をするときに、届出が必要になります。'}:{st:'off',note:th.toLocaleString()+'㎡未満のため、対象外です。'};
     }else t4={st:'maybe',note:'特定施設の有無と、面積で決まります。'};
-    if(f==='no'&&a==='l')t4={st:'on',note:'3,000㎡以上の形質変更をするときに、届出が必要になります。'};
-    if(f==='no'&&(a==='s'||a==='m'))t4={st:'off',note:'3,000㎡未満のため、対象外です。'};
-    if(f==='yes'&&(a==='m'||a==='l'))t4={st:'on',note:'900㎡以上の形質変更をするときに、届出が必要になります。'};
-    if(f==='yes'&&a==='s')t4={st:'off',note:'900㎡未満のため、対象外です。'};
     t3.id='3';t3.name='法第3条';t4.id='4';t4.name='法第4条';
     return [t3,t4,{id:'14',name:'法第14条',st:'maybe',label:'任意',note:'自主調査の結果をもとに、土地の所有者等が区域指定を申請できます。基準を超えた場合のみです。'},{id:'5',name:'法第5条',st:'maybe',label:'いつでも',note:'健康被害のおそれがあると知事が認めたときに、調査の命令が出ます。条件にかかわらず、可能性があります。'}];
   }
